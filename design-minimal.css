@@ -1,0 +1,143 @@
+:root {
+  --color-navy: #101828;
+  --color-navy-deep: #090e1a;
+  --color-cyan: #2563eb;
+  --color-cyan-soft: #dbeafe;
+  --color-sky: #f4f7fb;
+  --color-bg: #fbfcfe;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-muted: #667085;
+  --color-border: #d0d5dd;
+  --shadow-soft: none;
+  --shadow-card: none;
+  --radius-large: 18px;
+  --radius-card: 14px;
+}
+
+body::before {
+  background:
+    linear-gradient(90deg, rgba(16, 24, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background-size: 64px 64px, auto;
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.brand-mark {
+  border-radius: 10px;
+  background: #101828;
+  box-shadow: none;
+}
+
+.hero {
+  align-items: start;
+}
+
+h1 {
+  max-width: 840px;
+  color: #101828;
+  font-size: clamp(2.7rem, 10vw, 6.2rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  letter-spacing: -0.01em;
+}
+
+.button-primary,
+.header-cta {
+  background: #101828;
+  box-shadow: none;
+}
+
+.button-secondary,
+.feature-card,
+.job-card,
+.project-card,
+.number-card,
+.reason-list article,
+.timeline-item,
+.message-card,
+.requirements-card,
+.final-cta-card,
+.faq-item {
+  border: 1px solid #d0d5dd;
+}
+
+.abstract-visual {
+  min-height: 430px;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(16, 24, 40, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff, #f4f7fb);
+  background-size: 32px 32px, auto;
+  box-shadow: none;
+}
+
+.dashboard-mock {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.mock-sidebar {
+  background: #101828;
+}
+
+.floating-card {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.section-tint {
+  border: 1px solid #d0d5dd;
+  background: #ffffff;
+}
+
+.feature-card,
+.job-card,
+.reason-list article,
+.timeline-item {
+  padding: 24px;
+}
+
+.feature-index,
+.job-type,
+.timeline-item span,
+.eyebrow {
+  color: #2563eb;
+}
+
+.hero-notes span,
+.culture-tags span {
+  border-color: #d0d5dd;
+  background: #ffffff;
+  color: #101828;
+}
+
+.project-placeholder {
+  background:
+    linear-gradient(90deg, rgba(16, 24, 40, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #f8fafc, #ffffff);
+  background-size: 20px 20px, auto;
+}
+
+.number-card strong {
+  color: #101828;
+}
+
+.final-cta-card {
+  background: #101828;
+  color: #ffffff;
+}
+
+.final-cta-card h2,
+.final-cta-card p {
+  color: #ffffff;
+}
+
+.final-cta-card .button-secondary {
+  background: #ffffff;
+}

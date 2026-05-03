@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NestCode Studio デザインパターン比較</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --surface: #ffffff;
+        --accent: #06b6d4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 4rem);
+        line-height: 1.05;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .pattern-grid {
+        display: grid;
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .pattern-card {
+        display: grid;
+        gap: 12px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: 0 16px 42px rgba(15, 23, 42, 0.06);
+      }
+
+      .pattern-preview {
+        min-height: 180px;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+      }
+
+      .standard {
+        background: linear-gradient(135deg, #ffffff, #e6f7fb);
+      }
+
+      .warm {
+        background: linear-gradient(135deg, #fffaf4, #d9f5f1);
+      }
+
+      .minimal {
+        background:
+          linear-gradient(90deg, rgba(16, 24, 40, 0.08) 1px, transparent 1px),
+          linear-gradient(180deg, #ffffff, #f4f7fb);
+        background-size: 28px 28px, auto;
+      }
+
+      .dark {
+        background: radial-gradient(circle at 72% 18%, rgba(34, 211, 238, 0.28), transparent 28%), #07111f;
+      }
+
+      .preview-bars {
+        display: grid;
+        gap: 10px;
+        padding: 22px;
+      }
+
+      .preview-bars span {
+        height: 14px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.18);
+      }
+
+      .dark .preview-bars span {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .preview-bars span:first-child {
+        width: 76%;
+        height: 28px;
+      }
+
+      .preview-bars span:nth-child(2) {
+        width: 92%;
+      }
+
+      .preview-bars span:nth-child(3) {
+        width: 58%;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      a.button {
+        display: inline-flex;
+        justify-content: center;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: #10213d;
+        color: #ffffff;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      a.secondary {
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: #10213d;
+      }
+
+      @media (min-width: 780px) {
+        .pattern-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>NestCode Studio デザインパターン比較</h1>
+      <p>
+        同じ採用LPのHTMLを使い、CSSだけを差し替えた比較用ページです。
+        気に入った方向性があれば、そのテーマを本採用版に寄せて磨き込めます。
+      </p>
+
+      <section class="pattern-grid" aria-label="デザインパターン一覧">
+        <article class="pattern-card">
+          <div class="pattern-preview standard"><div class="preview-bars"><span></span><span></span><span></span></div></div>
+          <h2>Standard Clean</h2>
+          <p>白、ネイビー、シアンの清潔感を保った標準案。採用LPとして一番バランスが良い方向性です。</p>
+          <div class="button-row">
+            <a class="button" href="index.html">開く</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-preview warm"><div class="preview-bars"><span></span><span></span><span></span></div></div>
+          <h2>Warm Human</h2>
+          <p>少し暖かいクリーム系を足し、人間味と相談しやすさを強めた採用向けパターンです。</p>
+          <div class="button-row">
+            <a class="button" href="index.html?theme=warm">開く</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-preview minimal"><div class="preview-bars"><span></span><span></span><span></span></div></div>
+          <h2>Editorial Minimal</h2>
+          <p>装飾を抑え、余白・罫線・大きな文字で見せるパターン。制作会社のポートフォリオ感が強めです。</p>
+          <div class="button-row">
+            <a class="button" href="index.html?theme=minimal">開く</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-preview dark"><div class="preview-bars"><span></span><span></span><span></span></div></div>
+          <h2>Dark Product</h2>
+          <p>開発スタジオ感を強めたダーク案。若手エンジニア向けのプロダクト感を出せます。</p>
+          <div class="button-row">
+            <a class="button" href="index.html?theme=dark">開く</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
